@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Invitation de Lina et Adam</title>
+<meta name="claude:search" content="Modèle d’invitation de mariage florale en français avec des noms fictifs. Une porte rose s’ouvre sur les détails, le programme, un compte à rebours et une confirmation par WhatsApp. Une musique accompagne l’ouverture.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- PORTE D'ENTRÉE -->
+<button id="porte" aria-label="Ouvrir l’invitation">
+  <span class="scene">
+    <i><b>L</b></i>   <!-- initiale de gauche -->
+    <i><b>A</b></i>   <!-- initiale de droite -->
+  </span>
+  <small>Touchez pour ouvrir</small>
+</button>
+
+<main>
+<!-- PREMIÈRE PAGE : CADRE FLEURI -->
+<section>
+  <div class="cadre">
+    <div>
+        <p>بسم الله الرحمن الرحيم</p>
+      <p> les familles</p>
+      <p>Radi et Taqi</p>
+      <p>ont la joie de vous inviter au mariage de </p>
+      
+      <h1>Lina<br>&amp; Adam</h1>
+    
+      <p>
+        <strong>Samedi 12 juin 2027, à 18 h</strong>
+       
+      </p>
+    </div>
+  </div>
+</section>
+<section><h2>Le lieu</h2><br>
+        Riad des Roses, Casablanca<br><p><a href="https://www.google.com/maps/search/?api=1&query=Casablanca" target="_blank" rel="noopener">Ouvrir la carte</a></p></section>
+<section><h2>Le programme</h2><dl>
+  <dt>18 h</dt><dd>💐 Accueil des invités</dd>
+  <dt>19 h</dt><dd>👰🤵 Entrée des mariés</dd>
+  <dt>21 h</dt><dd>🍽️ Dîner</dd>
+  <dt>23 h</dt><dd>🎂💃 Pièce montée et danse</dd>
+</dl></section>
+<section><h2>Le grand jour approche</h2><p id="compte" aria-live="off"></p><a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Mariage+de+Lina+et+Adam&dates=20270612T180000Z/20270612T235900Z" target="_blank" rel="noopener">Ajouter à mon agenda</a></section>
+<section style="border:0">
+  <p class="verset" lang="ar" dir="rtl">
+    ﴿وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ﴾
+  </p>
+  <p>« Parmi Ses signes, Allah a créé pour vous, à partir de vous-mêmes, des époux afin que vous trouviez la sérénité auprès d’eux, et Il a mis entre vous affection et miséricorde. Il y a là des signes pour ceux qui réfléchissent. »<br>
+  <small>Sourate Ar-Rum (30)</small></p>
+
+  <h2>Votre présence  est précieuse</h2>
+  <p>Partager ce jour béni avec vous sera notre plus grande joie. Votre présence et vos prières comptent beaucoup pour nous.</p>
+
+  <img class="cygnes" src="images/cygnes.webp" alt="Deux cygnes couronnés entourés de roses">
+  <p>Avec tout notre amour,<br>Lina et Adam</p>
+</section></main>
+<button id="son" hidden></button>
+<script>
+
+  
+const porte=document.getElementById('porte');
+const son=document.getElementById('son');
+const audio=new Audio('musique.mp3');audio.loop=false;audio.preload='auto';
+function etat(){son.hidden=false;son.textContent=audio.paused?'♫ Écouter la musique':'♫ Couper la musique'}
+audio.onplay=audio.onpause=etat;
+const jouer=()=>audio.play().catch(etat);
+son.onclick=()=>audio.paused?jouer():audio.pause();
+porte.onclick=()=>{porte.classList.add('ouverte');jouer()};
+
+// CHANGEZ ICI la date et l'heure du mariage (année-mois-jour T heure)
+const dateMariage = new Date('2027-06-12T18:00:00Z');
+
+function maj() {
+  const s = Math.max(0, Math.floor((dateMariage - Date.now()) / 1000));
+  const jours = Math.floor(s / 86400);
+  const heures = Math.floor(s / 3600) % 24;
+  const minutes = Math.floor(s / 60) % 60;
+  const secondes = s % 60;
+  document.getElementById('compte').textContent =
+    `${jours} jours, ${heures} h, ${minutes} min, ${secondes} s`;
+}
+maj();
+setInterval(maj, 1000);
+// Programme animé
+const programme = document.querySelector('dl');
+const animationsReduites = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (programme && 'IntersectionObserver' in window && !animationsReduites) {
+  programme.classList.add('anime');
+
+  const observateur = new IntersectionObserver((entrees) => {
+    if (!entrees[0].isIntersecting) return;
+    [...programme.children].forEach((element, i) => {
+      // une nouvelle ligne toutes les 0,4 seconde
+      setTimeout(() => element.classList.add('visible'), Math.floor(i / 2) * 400);
+    });
+    observateur.disconnect();
+  }, { threshold: 0.4 });
+
+  observateur.observe(programme);
+}
+</script>
+</body>
+</html>
